@@ -11,6 +11,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -46,20 +47,41 @@ public class MainActivity extends AppCompatActivity {
         String minuteText = etMinute.getText().toString().trim();
 
         if (minuteText.isEmpty()) {
-            Toast.makeText(this, "Por favor ingresa un minuto", Toast.LENGTH_SHORT).show();
+            etMinute.setError("Ingresa el minuto");
+            return;
+        }
+
+        int minute = Integer.parseInt(minuteText);
+        if (minute < 0 || minute > 120) {
+            etMinute.setError("Minuto entre 0 y 120");
             return;
         }
 
         String selectedEvent = spEventType.getSelectedItem().toString();
 
+        TextView cardView = new TextView(this);
+        cardView.setText("Minuto " + minuteText + "'  |  " + selectedEvent);
+        cardView.setTextColor(Color.WHITE);
+        cardView.setTextSize(15f);
+        cardView.setBackground(ContextCompat.getDrawable(this, R.drawable.card_bg));
 
-        TextView newEvent = new TextView(this);
-        newEvent.setText("Minuto " + minuteText + "': " + selectedEvent);
-        newEvent.setTextSize(16f);
-        newEvent.setTextColor(Color.DKGRAY);
-        newEvent.setPadding(16, 16, 16, 16);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(0, 0, 0, 16);
+        cardView.setLayoutParams(params);
 
-        containerEvents.addView(newEvent, 0);
+        cardView.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                containerEvents.removeView(v);
+                Toast.makeText(MainActivity.this, "Incidencia eliminada", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        });
+
+        containerEvents.addView(cardView, 0);
         etMinute.setText("");
     }
 }
