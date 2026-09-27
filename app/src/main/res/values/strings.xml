@@ -2,4 +2,12 @@
     <string name="app_name">FutbolStats</string>
     <string name="match_title">Real Madrid 2 - 1 Barcelona</string>
     <string name="btn_add_event">Registrar Incidencia</string>
+    <string name="hint_minute">Minuto (ej. 45)</string>
+
+    <string-array name="event_types">
+        <item>⚽ Gol</item>
+        <item>🨨 Tarjeta Amarilla</item>
+        <item>🟥 Tarjeta Roja</item>
+        <item>🔄 Cambio</item>
+    </string-array>
 </resources>
