@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">FutbolStats</string>
+    <string name="match_title">Real Madrid 2 - 1 Barcelona</string>
+    <string name="btn_add_event">Registrar Incidencia</string>
 </resources>
