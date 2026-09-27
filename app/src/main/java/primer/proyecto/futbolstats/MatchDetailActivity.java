@@ -32,6 +32,7 @@ public class MatchDetailActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MatchDetailActivity.this, PlayerStatsActivity.class);
+                intent.putExtra("selectedMatch", match); // <--- Enviamos el partido seleccionado
                 startActivity(intent);
             }
         });

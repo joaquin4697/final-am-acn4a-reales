@@ -24,7 +24,7 @@
 
         <activity android:name=".MatchDetailActivity" />
         <activity android:name=".PlayerStatsActivity" />
-        
+
     </application>
 
 </manifest>
