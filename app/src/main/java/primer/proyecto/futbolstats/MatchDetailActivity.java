@@ -2,7 +2,6 @@ package primer.proyecto.futbolstats;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +10,7 @@ public class MatchDetailActivity extends AppCompatActivity {
 
     private TextView tvTeams;
     private Button btnViewPlayers;
+    private Button btnBackToMain;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +19,7 @@ public class MatchDetailActivity extends AppCompatActivity {
 
         tvTeams = findViewById(R.id.tvTeams);
         btnViewPlayers = findViewById(R.id.btnViewPlayers);
+        btnBackToMain = findViewById(R.id.btnBackToMain);
 
         Match match = (Match) getIntent().getSerializableExtra("selectedMatch");
 
@@ -28,13 +29,14 @@ public class MatchDetailActivity extends AppCompatActivity {
             tvTeams.setText(title);
         }
 
-        btnViewPlayers.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MatchDetailActivity.this, PlayerStatsActivity.class);
-                intent.putExtra("selectedMatch", match); // <--- Enviamos el partido seleccionado
-                startActivity(intent);
-            }
+        // Acción para volver a MainActivity
+        btnBackToMain.setOnClickListener(v -> finish());
+
+        // Acción para ver jugadores
+        btnViewPlayers.setOnClickListener(v -> {
+            Intent intent = new Intent(MatchDetailActivity.this, PlayerStatsActivity.class);
+            intent.putExtra("selectedMatch", match);
+            startActivity(intent);
         });
     }
 }

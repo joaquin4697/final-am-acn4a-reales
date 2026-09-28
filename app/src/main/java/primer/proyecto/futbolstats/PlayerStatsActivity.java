@@ -26,23 +26,23 @@ public class PlayerStatsActivity extends AppCompatActivity {
     }
 
     private void cargarJugadoresSegunPartido(String homeTeam) {
-        containerPlayers.removeAllViews(); // Limpia vistas anteriores
+        containerPlayers.removeAllViews();
 
         if (homeTeam.equalsIgnoreCase("Real Madrid")) {
             agregarJugador("Vinícius Jr. (Real Madrid)", "⚽ 1 Gol  |  🅰️ 1 Asistencia  |  🎯 85% Pases");
-            agregarJugador("Jude Bellingham (Real Madrid)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 91% Pases");
             agregarJugador("Robert Lewandowski (Barcelona)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 78% Pases");
-            agregarJugador("Lamine Yamal (Barcelona)", "⚽ 0 Goles  |  🅰️ 1 Asistencia  |  🎯 88% Pases");
         } else if (homeTeam.equalsIgnoreCase("Manchester City")) {
             agregarJugador("Erling Haaland (Man. City)", "⚽ 2 Goles  |  🅰️ 0 Asistencias  |  🎯 75% Pases");
-            agregarJugador("Kevin De Bruyne (Man. City)", "⚽ 1 Gol  |  🅰️ 2 Asistencias  |  🎯 93% Pases");
             agregarJugador("Mohamed Salah (Liverpool)", "⚽ 2 Goles  |  🅰️ 1 Asistencia  |  🎯 82% Pases");
-            agregarJugador("Luis Díaz (Liverpool)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 80% Pases");
-        } else if (homeTeam.equalsIgnoreCase("Bayern München")) {
-            agregarJugador("Harry Kane (Bayern)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 84% Pases");
-            agregarJugador("Jamal Musiala (Bayern)", "⚽ 0 Goles  |  🅰️ 1 Asistencia  |  🎯 89% Pases");
-            agregarJugador("Serhou Guirassy (Dortmund)", "⚽ 0 Goles  |  🅰️ 0 Asistencias  |  🎯 70% Pases");
-            agregarJugador("Julian Brandt (Dortmund)", "⚽ 0 Goles  |  🅰️ 0 Asistencias  |  🎯 81% Pases");
+        } else if (homeTeam.equalsIgnoreCase("Inter Milan")) {
+            agregarJugador("Lautaro Martínez (Inter)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 81% Pases");
+            agregarJugador("Rafael Leão (Milan)", "⚽ 0 Goles  |  🅰️ 0 Asistencias  |  🎯 79% Pases");
+        } else if (homeTeam.equalsIgnoreCase("Boca Juniors")) {
+            agregarJugador("Edinson Cavani (Boca)", "⚽ 2 Goles  |  🅰️ 0 Asistencias  |  🎯 83% Pases");
+            agregarJugador("Franco Armani (River)", "🧤 4 Atajadas  |  🎯 68% Pases");
+        } else if (homeTeam.equalsIgnoreCase("Flamengo")) {
+            agregarJugador("Pedro (Flamengo)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 80% Pases");
+            agregarJugador("Endrick (Palmeiras)", "⚽ 1 Gol  |  🅰️ 0 Asistencias  |  🎯 84% Pases");
         }
     }
 
