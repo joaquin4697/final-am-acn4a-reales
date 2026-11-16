@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "477999656391",
+    "project_id": "futbolstats-6bada",
+    "storage_bucket": "futbolstats-6bada.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:477999656391:android:9dda0af5de83be20c23de2",
+        "android_client_info": {
+          "package_name": "primer.proyecto.futbolstats"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBViViRaZmb8NnJ3jWS-Fad6sqAM6cHF-g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
