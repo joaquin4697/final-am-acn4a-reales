@@ -4,6 +4,26 @@
     <string name="btn_add_event">Registrar Incidencia</string>
     <string name="hint_minute">Minuto (ej. 45)</string>
 
+    <string name="login_titulo">FutbolStats</string>
+    <string name="login_hint_email">Email</string>
+    <string name="login_hint_password">Contraseña</string>
+    <string name="login_btn_ingresar">Ingresar</string>
+    <string name="login_btn_registrar">Crear cuenta</string>
+    <string name="login_error_campos">Completá email y contraseña</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_hint_nombre">Nombre</string>
+    <string name="registro_hint_email">Email</string>
+    <string name="registro_hint_password">Contraseña</string>
+    <string name="registro_hint_repetir">Repetir contraseña</string>
+    <string name="registro_btn_crear">Crear cuenta</string>
+    <string name="registro_btn_volver">Volver al login</string>
+    <string name="registro_error_campos">Completá todos los campos</string>
+    <string name="registro_error_email">El email no es válido</string>
+    <string name="registro_error_largo">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="registro_error_coinciden">Las contraseñas no coinciden</string>
+
     <string-array name="event_types">
         <item>⚽ Gol</item>
         <item>🨨 Tarjeta Amarilla</item>
