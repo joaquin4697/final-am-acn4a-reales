@@ -28,6 +28,33 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Contenedor horizontal para los escudos de ambos equipos -->
+    <LinearLayout
+        android:id="@+id/llLogosContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvMatchHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/ivHomeLogo"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginEnd="32dp"
+            android:contentDescription="Escudo Local" />
+
+        <ImageView
+            android:id="@+id/ivAwayLogo"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="32dp"
+            android:contentDescription="Escudo Visitante" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvTeams"
         android:layout_width="wrap_content"
@@ -36,8 +63,8 @@
         android:textColor="#00E676"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/tvMatchHeader"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/llLogosContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
