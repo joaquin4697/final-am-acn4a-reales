@@ -1,7 +1,6 @@
 package primer.proyecto.futbolstats;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -9,18 +8,22 @@ import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
+
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {
 
     private LinearLayout containerMatches;
     private Spinner spLeagueFilter;
-    private List<Match> allMatches;
+    private TextView tvEstado;
+    private final List<Match> allMatches = new ArrayList<>();
+    private int pendientes;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
         containerMatches = findViewById(R.id.containerMatches);
         spLeagueFilter = findViewById(R.id.spLeagueFilter);
+        tvEstado = findViewById(R.id.tvEstado);
 
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
@@ -37,41 +41,55 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        cargarPartidos();
         configurarSpinner();
+        cargarPartidos();
     }
 
     private void cargarPartidos() {
-        allMatches = new ArrayList<>();
-        allMatches.add(new Match(
-                "Real Madrid", "Barcelona", 2, 1, "24 Sep 2026", "España (LaLiga)",
-                "http://crests.football-data.org/86.png",
-                "http://crests.football-data.org/81.png"
-        ));
-        allMatches.add(new Match(
-                "Manchester City", "Liverpool", 3, 3, "20 Sep 2026", "Inglaterra (Premier League)",
-                "http://crests.football-data.org/65.png",
-                "http://crests.football-data.org/64.png"
-        ));
-        allMatches.add(new Match(
-                "Inter Milan", "AC Milan", 1, 0, "22 Sep 2026", "Italia (Serie A)",
-                "http://crests.football-data.org/108.png",
-                "http://crests.football-data.org/98.png"
-        ));
-        allMatches.add(new Match(
-                "Boca Juniors", "River Plate", 2, 0, "25 Sep 2026", "Argentina (Liga Profesional)",
-                "http://media.api-sports.io/football/teams/451.png",
-                "http://media.api-sports.io/football/teams/435.png"
-        ));
-        allMatches.add(new Match(
-                "Flamengo", "Palmeiras", 1, 1, "21 Sep 2026", "Brasil (Brasileirão)",
-                "http://crests.football-data.org/1783.png",
-                "http://crests.football-data.org/1769.png"
-        ));
+        allMatches.clear();
+        pendientes = Ligas.CODIGOS.length;
+        tvEstado.setText(R.string.main_cargando);
+        tvEstado.setVisibility(View.VISIBLE);
+
+        for (int i = 0; i < Ligas.CODIGOS.length; i++) {
+            final String etiqueta = Ligas.ETIQUETAS[i];
+            FootballApi.partidos(this, Ligas.CODIGOS[i], etiqueta, new FootballApi.Resultado<List<Match>>() {
+                @Override
+                public void ok(List<Match> datos) {
+                    allMatches.addAll(datos);
+                    terminarCarga();
+                }
+
+                @Override
+                public void error(String mensaje) {
+                    Toast.makeText(MainActivity.this,
+                            getString(R.string.error_cargar_liga, etiqueta, mensaje),
+                            Toast.LENGTH_LONG).show();
+                    terminarCarga();
+                }
+            });
+        }
+    }
+
+    private void terminarCarga() {
+        pendientes--;
+        if (pendientes == 0) {
+            if (allMatches.isEmpty()) {
+                tvEstado.setText(R.string.main_sin_partidos);
+            } else {
+                tvEstado.setVisibility(View.GONE);
+            }
+            filtrarPorLiga((String) spLeagueFilter.getSelectedItem());
+        }
     }
 
     private void configurarSpinner() {
-        String[] ligas = {"Todas las Ligas", "España (LaLiga)", "Inglaterra (Premier League)", "Italia (Serie A)", "Argentina (Liga Profesional)", "Brasil (Brasileirão)"};
+        List<String> ligas = new ArrayList<>();
+        ligas.add(Ligas.TODAS);
+        for (String etiqueta : Ligas.ETIQUETAS) {
+            ligas.add(etiqueta);
+        }
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.spinner_item, ligas);
         adapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spLeagueFilter.setAdapter(adapter);
@@ -79,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
         spLeagueFilter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                filtrarPorLiga(ligas[position]);
+                filtrarPorLiga(ligas.get(position));
             }
 
             @Override
@@ -91,25 +109,13 @@ public class MainActivity extends AppCompatActivity {
         containerMatches.removeAllViews();
 
         for (Match match : allMatches) {
-            if (liga.equals("Todas las Ligas") || match.getLeague().equals(liga)) {
-                TextView card = new TextView(this);
-                String title = match.getHomeTeam() + " " + match.getHomeScore() + " - " +
-                        match.getAwayScore() + " " + match.getAwayTeam() +
-                        "\nLiga: " + match.getLeague() + " | Fecha: " + match.getDate();
+            if (liga.equals(Ligas.TODAS) || match.getLeague().equals(liga)) {
+                String texto = getString(R.string.tarjeta_partido,
+                        match.getHomeTeam(), match.getHomeScore(),
+                        match.getAwayScore(), match.getAwayTeam(),
+                        match.getLeague(), match.getDate());
 
-                card.setText(title);
-                card.setTextColor(Color.WHITE);
-                card.setTextSize(15f);
-                card.setPadding(32, 24, 32, 24);
-                card.setBackground(ContextCompat.getDrawable(this, R.drawable.card_bg));
-
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-                params.setMargins(0, 0, 0, 20);
-                card.setLayoutParams(params);
-
+                TextView card = Tarjetas.crear(this, texto, false);
                 card.setOnClickListener(v -> {
                     Intent intent = new Intent(MainActivity.this, MatchDetailActivity.class);
                     intent.putExtra("selectedMatch", match);
