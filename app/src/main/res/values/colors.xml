@@ -2,6 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="fondo_app">#121212</color>
+    <color name="superficie">#262626</color>
+    <color name="boton_oscuro">#2A2A2A</color>
+    <color name="texto_principal">#FFFFFF</color>
+    <color name="texto_secundario">#AAAAAA</color>
+    <color name="texto_hint">#777777</color>
+    <color name="acento_verde">#00E676</color>
     <color name="spinner_texto">#FFFFFF</color>
     <color name="spinner_fondo">#1E1E1E</color>
 </resources>

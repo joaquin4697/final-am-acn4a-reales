@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_pantalla">16dp</dimen>
+    <dimen name="padding_formulario">24dp</dimen>
+    <dimen name="margen_chico">8dp</dimen>
+    <dimen name="margen_medio">16dp</dimen>
+    <dimen name="margen_grande">24dp</dimen>
+    <dimen name="margen_extra">48dp</dimen>
+    <dimen name="margen_entre_tarjetas">8dp</dimen>
+    <dimen name="padding_tarjeta_horizontal">12dp</dimen>
+    <dimen name="padding_tarjeta_vertical">10dp</dimen>
+    <dimen name="padding_item_spinner">12dp</dimen>
+    <dimen name="radio_tarjeta">12dp</dimen>
+    <dimen name="alto_filtro">48dp</dimen>
+    <dimen name="tamano_escudo">72dp</dimen>
+    <dimen name="separacion_escudos">32dp</dimen>
+    <dimen name="texto_titulo_grande">32sp</dimen>
+    <dimen name="texto_titulo">28sp</dimen>
+    <dimen name="texto_encabezado">22sp</dimen>
+    <dimen name="texto_subtitulo">18sp</dimen>
+    <dimen name="texto_normal">16sp</dimen>
+    <dimen name="texto_tarjeta">15sp</dimen>
+</resources>

@@ -1,8 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FutbolStats</string>
-    <string name="match_title">Real Madrid 2 - 1 Barcelona</string>
-    <string name="btn_add_event">Registrar Incidencia</string>
-    <string name="hint_minute">Minuto (ej. 45)</string>
 
     <string name="login_titulo">FutbolStats</string>
     <string name="login_hint_email">Email</string>
@@ -10,7 +8,6 @@
     <string name="login_btn_ingresar">Ingresar</string>
     <string name="login_btn_registrar">Crear cuenta</string>
     <string name="login_error_campos">Completá email y contraseña</string>
-    <string name="btn_cerrar_sesion">Cerrar sesión</string>
 
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_hint_nombre">Nombre</string>
@@ -24,10 +21,22 @@
     <string name="registro_error_largo">La contraseña debe tener al menos 6 caracteres</string>
     <string name="registro_error_coinciden">Las contraseñas no coinciden</string>
 
-    <string-array name="event_types">
-        <item>⚽ Gol</item>
-        <item>🨨 Tarjeta Amarilla</item>
-        <item>🟥 Tarjeta Roja</item>
-        <item>🔄 Cambio</item>
-    </string-array>
+    <string name="main_titulo">Partidos Finalizados</string>
+    <string name="main_filtro">Filtrar partidos por liga:</string>
+    <string name="main_cargando">Cargando partidos…</string>
+    <string name="main_sin_partidos">No se pudieron cargar partidos</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="tarjeta_partido">%1$s %2$d - %3$d %4$s\nLiga: %5$s | Fecha: %6$s</string>
+    <string name="error_cargar_liga">No se pudo cargar %1$s (%2$s)</string>
+
+    <string name="btn_volver">← Volver</string>
+    <string name="detalle_titulo">Detalle del Partido</string>
+    <string name="detalle_liga">Liga: %1$s</string>
+    <string name="detalle_fecha">Fecha: %1$s</string>
+    <string name="btn_ver_tabla">Ver Tabla de Posiciones</string>
+    <string name="desc_escudo_local">Escudo Local</string>
+    <string name="desc_escudo_visitante">Escudo Visitante</string>
+
+    <string name="tabla_titulo">Tabla: %1$s</string>
+    <string name="fila_tabla">%1$d. %2$s\nPts %3$d | PJ %4$d | G-E-P %5$d-%6$d-%7$d | DG %8$d</string>
 </resources>
