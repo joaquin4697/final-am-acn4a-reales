@@ -11,6 +11,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -66,10 +71,21 @@ public class RegisterActivity extends AppCompatActivity {
                         irAMain();
                         return;
                     }
+
+                    Map<String, Object> perfil = new HashMap<>();
+                    perfil.put("nombre", nombre);
+                    perfil.put("email", email);
+                    perfil.put("creado", FieldValue.serverTimestamp());
+                    FirebaseFirestore.getInstance().collection("users")
+                            .document(user.getUid()).set(perfil);
+
                     UserProfileChangeRequest cambios = new UserProfileChangeRequest.Builder()
                             .setDisplayName(nombre)
                             .build();
-                    user.updateProfile(cambios).addOnCompleteListener(t -> irAMain());
+                    user.updateProfile(cambios).addOnCompleteListener(t -> {
+                        Toast.makeText(this, R.string.registro_ok, Toast.LENGTH_SHORT).show();
+                        irAMain();
+                    });
                 })
                 .addOnFailureListener(e ->
                         Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show());
