@@ -5,12 +5,16 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 
 public class MatchDetailActivity extends AppCompatActivity {
+
+    private boolean esFavorito;
+    private Button btnFavorito;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +28,7 @@ public class MatchDetailActivity extends AppCompatActivity {
         ImageView ivAwayLogo = findViewById(R.id.ivAwayLogo);
         Button btnViewStandings = findViewById(R.id.btnViewStandings);
         Button btnBackToMain = findViewById(R.id.btnBackToMain);
+        btnFavorito = findViewById(R.id.btnFavorito);
 
         Match match = (Match) getIntent().getSerializableExtra("selectedMatch");
 
@@ -44,6 +49,10 @@ public class MatchDetailActivity extends AppCompatActivity {
                     .placeholder(android.R.drawable.ic_menu_gallery)
                     .error(android.R.drawable.stat_notify_error)
                     .into(ivAwayLogo);
+
+            Favoritos.ref(match).get()
+                    .addOnSuccessListener(doc -> mostrarEstado(doc.exists()));
+            btnFavorito.setOnClickListener(v -> alternarFavorito(match));
         }
 
         btnBackToMain.setOnClickListener(v -> finish());
@@ -53,5 +62,30 @@ public class MatchDetailActivity extends AppCompatActivity {
             intent.putExtra("selectedMatch", match);
             startActivity(intent);
         });
+    }
+
+    private void mostrarEstado(boolean favorito) {
+        esFavorito = favorito;
+        btnFavorito.setText(favorito ? R.string.btn_quitar_favorito : R.string.btn_agregar_favorito);
+    }
+
+    private void alternarFavorito(Match match) {
+        if (esFavorito) {
+            Favoritos.quitar(match)
+                    .addOnSuccessListener(v -> {
+                        mostrarEstado(false);
+                        Toast.makeText(this, R.string.favorito_quitado, Toast.LENGTH_SHORT).show();
+                    })
+                    .addOnFailureListener(e ->
+                            Toast.makeText(this, R.string.favorito_error, Toast.LENGTH_SHORT).show());
+        } else {
+            Favoritos.guardar(match)
+                    .addOnSuccessListener(v -> {
+                        mostrarEstado(true);
+                        Toast.makeText(this, R.string.favorito_agregado, Toast.LENGTH_SHORT).show();
+                    })
+                    .addOnFailureListener(e ->
+                            Toast.makeText(this, R.string.favorito_error, Toast.LENGTH_SHORT).show());
+        }
     }
 }

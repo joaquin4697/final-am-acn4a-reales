@@ -91,6 +91,18 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
+        android:id="@+id/btnFavorito"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margen_chico"
+        android:text="@string/btn_agregar_favorito"
+        android:backgroundTint="@color/boton_oscuro"
+        android:textColor="@color/texto_principal"
+        app:layout_constraintBottom_toTopOf="@id/btnViewStandings"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
         android:id="@+id/btnViewStandings"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
