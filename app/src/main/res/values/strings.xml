@@ -8,6 +8,8 @@
     <string name="login_btn_ingresar">Ingresar</string>
     <string name="login_btn_registrar">Crear cuenta</string>
     <string name="login_error_campos">Completá email y contraseña</string>
+    <string name="login_ok">Sesión iniciada</string>
+    <string name="logout_ok">Sesión cerrada</string>
 
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_hint_nombre">Nombre</string>
@@ -20,12 +22,15 @@
     <string name="registro_error_email">El email no es válido</string>
     <string name="registro_error_largo">La contraseña debe tener al menos 6 caracteres</string>
     <string name="registro_error_coinciden">Las contraseñas no coinciden</string>
+    <string name="registro_ok">Cuenta creada</string>
 
     <string name="main_titulo">Partidos Finalizados</string>
     <string name="main_filtro">Filtrar partidos por liga:</string>
     <string name="main_cargando">Cargando partidos…</string>
     <string name="main_sin_partidos">No se pudieron cargar partidos</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="btn_perfil">Mi perfil</string>
+    <string name="btn_favoritos">Favoritos</string>
     <string name="tarjeta_partido">%1$s %2$d - %3$d %4$s\nLiga: %5$s | Fecha: %6$s</string>
     <string name="error_cargar_liga">No se pudo cargar %1$s (%2$s)</string>
 
@@ -36,6 +41,24 @@
     <string name="btn_ver_tabla">Ver Tabla de Posiciones</string>
     <string name="desc_escudo_local">Escudo Local</string>
     <string name="desc_escudo_visitante">Escudo Visitante</string>
+
+    <string name="btn_agregar_favorito">☆ Agregar a favoritos</string>
+    <string name="btn_quitar_favorito">★ Quitar de favoritos</string>
+    <string name="favorito_agregado">Agregado a favoritos</string>
+    <string name="favorito_quitado">Quitado de favoritos</string>
+    <string name="favorito_error">No se pudo actualizar favoritos</string>
+    <string name="favoritos_titulo">Mis favoritos</string>
+    <string name="favoritos_vacio">Todavía no tenés partidos favoritos</string>
+    <string name="favoritos_error_cargar">No se pudieron cargar los favoritos</string>
+
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_hint_nombre">Nombre</string>
+    <string name="perfil_email">Email: %1$s</string>
+    <string name="perfil_btn_guardar">Guardar cambios</string>
+    <string name="perfil_guardado">Perfil actualizado</string>
+    <string name="perfil_error_nombre">El nombre no puede estar vacío</string>
+    <string name="perfil_error_guardar">No se pudo guardar el perfil</string>
+    <string name="perfil_error_cargar">No se pudo cargar el perfil</string>
 
     <string name="tabla_titulo">Tabla: %1$s</string>
     <string name="fila_tabla">%1$d. %2$s\nPts %3$d | PJ %4$d | G-E-P %5$d-%6$d-%7$d | DG %8$d</string>

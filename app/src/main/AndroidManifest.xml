@@ -41,6 +41,14 @@
         <activity
             android:name=".StandingsActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FavoritesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

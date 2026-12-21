@@ -34,15 +34,25 @@ public class MainActivity extends AppCompatActivity {
         spLeagueFilter = findViewById(R.id.spLeagueFilter);
         tvEstado = findViewById(R.id.tvEstado);
 
+        configurarBotones();
+        configurarSpinner();
+        cargarPartidos();
+    }
+
+    private void configurarBotones() {
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
+            Toast.makeText(MainActivity.this, R.string.logout_ok, Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
         });
 
-        configurarSpinner();
-        cargarPartidos();
+        findViewById(R.id.btnProfile).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, ProfileActivity.class)));
+
+        findViewById(R.id.btnFavorites).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, FavoritesActivity.class)));
     }
 
     private void cargarPartidos() {

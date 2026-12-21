@@ -34,7 +34,10 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(v -> {
             if (camposValidos()) {
                 auth.signInWithEmailAndPassword(texto(etEmail), texto(etPassword))
-                        .addOnSuccessListener(r -> irAMain())
+                        .addOnSuccessListener(r -> {
+                            Toast.makeText(this, R.string.login_ok, Toast.LENGTH_SHORT).show();
+                            irAMain();
+                        })
                         .addOnFailureListener(e ->
                                 Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show());
             }

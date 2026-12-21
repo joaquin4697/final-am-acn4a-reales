@@ -30,6 +30,28 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <Button
+        android:id="@+id/btnProfile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margen_chico"
+        android:text="@string/btn_perfil"
+        android:backgroundTint="@color/boton_oscuro"
+        android:textColor="@color/texto_principal"
+        app:layout_constraintTop_toBottomOf="@id/btnLogout"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnFavorites"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margen_chico"
+        android:text="@string/btn_favoritos"
+        android:backgroundTint="@color/boton_oscuro"
+        android:textColor="@color/texto_principal"
+        app:layout_constraintTop_toTopOf="@id/btnProfile"
+        app:layout_constraintStart_toEndOf="@id/btnProfile" />
+
     <TextView
         android:id="@+id/tvFilterLabel"
         android:layout_width="wrap_content"
@@ -38,7 +60,7 @@
         android:text="@string/main_filtro"
         android:textColor="@color/texto_secundario"
         android:textSize="@dimen/texto_normal"
-        app:layout_constraintTop_toBottomOf="@id/btnLogout"
+        app:layout_constraintTop_toBottomOf="@id/btnProfile"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Spinner
